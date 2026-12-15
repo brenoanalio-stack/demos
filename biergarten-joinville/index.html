@@ -37,6 +37,7 @@
     --noite:#0f2233; --noite-2:#17314a; --azul:#2691ca; --espuma:#eef3f6; --chope:#e8a93c; --tinta:#16222d; --cinza:#5d6b78;
     --rautas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22'%3E%3Crect width='36' height='22' fill='%23ffffff'/%3E%3Cpath d='M18 0 36 11 18 22 0 11Z' fill='%232691ca'/%3E%3C/svg%3E");
     --sai:cubic-bezier(.2,.7,.2,1);
+    --cd-fundo:#eef3f6; --cd-tinta:#0f2233; --cd-suave:#4f5f6d; --cd-linha:#cbd7e1; --cd-acento:#0f2233; --cd-acento-tinta:#fff; --cd-fonte:"Grenze Gotisch",Georgia,serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -45,7 +46,7 @@
   a{color:inherit}
   button{font:inherit}
   :focus-visible{outline:3px solid var(--chope);outline-offset:3px}
-  .g{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:.92}
+  .g,.cd-h{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:.92}
   .faixa{height:22px;background:var(--rautas) repeat-x;background-size:36px 22px}
   .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
 
@@ -308,21 +309,109 @@
     <div class="faixa" role="presentation"></div>
   </section>
 
-  <section class="secao" id="cardapio">
-    <div class="wrap mesa">
-      <div>
-        <div class="rotulo" data-rv>Cardápio</div>
-        <h2 class="g" data-rv style="--d:.08s">O que vai à mesa</h2>
-        <p data-rv style="--d:.16s">Petiscos e pratos da cozinha alemã, cervejas artesanais e drinks da casa.</p>
-        <p data-rv style="--d:.22s">Para grupos grandes, vale reservar antes pelo WhatsApp ou pelo telefone.</p>
-      </div>
-      <ul class="lista">
-        <li data-rv><b>Cozinha</b><span>Petiscos e pratos alemães</span></li>
-        <li data-rv style="--d:.08s"><b>No copo</b><span>Chope e cervejas artesanais</span></li>
-        <li data-rv style="--d:.16s"><b>Cardápio completo</b><span class="confirmar">[A CONFIRMAR: pratos e preços do cardápio]</span></li>
-      </ul>
-    </div>
-  </section>
+  <!-- cardapio:inicio -->
+<section class="cd" id="cardapio" aria-labelledby="cd-titulo">
+  <div class="cd-wrap cd-topo">
+    <div><p class="cd-rotulo" data-rv>Cardápio</p><h2 class="cd-h" id="cd-titulo" data-rv style="--d:.08s">O que vai à mesa</h2></div>
+    <div data-rv style="--d:.14s"><p>Cozinha alemã de verdade: schnitzel, eisbein, marreco com repolho roxo, salsichões e petiscos para dividir com o chope.</p><p class="cd-links"><a href="https://biergarten.com.br/wp-content/uploads/2026/12/Cardapio-Drinks-Biergarten-Nov-2026.pdf" target="_blank" rel="noopener">Cardápio do bar (chopes e drinks)</a></p></div>
+  </div>
+  <div class="cd-trilho" id="cdTrilho" tabindex="0" role="region" aria-label="Pratos com foto"><figure class="cd-card"><img src="img/menu-selecao-alema.jpg" alt="Seleção alemã" loading="lazy" decoding="async"><figcaption><b>Seleção alemã</b><span>R$ 319</span></figcaption></figure><figure class="cd-card"><img src="img/menu-eisbein.jpg" alt="Eisbein" loading="lazy" decoding="async"><figcaption><b>Eisbein</b><span>R$ 139</span></figcaption></figure><figure class="cd-card"><img src="img/menu-jagerschnitzel.jpg" alt="Jägerschnitzel" loading="lazy" decoding="async"><figcaption><b>Jägerschnitzel</b><span>R$ 87</span></figcaption></figure><figure class="cd-card"><img src="img/menu-parmegiana.jpg" alt="Parmegiana Biergarten" loading="lazy" decoding="async"><figcaption><b>Parmegiana Biergarten</b><span>R$ 119</span></figcaption></figure><figure class="cd-card"><img src="img/menu-risoto-camarao.jpg" alt="Risoto de camarão" loading="lazy" decoding="async"><figcaption><b>Risoto de camarão</b><span>R$ 109</span></figcaption></figure><figure class="cd-card"><img src="img/menu-marreco.jpg" alt="Marreco com repolho roxo" loading="lazy" decoding="async"><figcaption><b>Marreco com repolho roxo</b><span>R$ 219</span></figcaption></figure><figure class="cd-card"><img src="img/menu-bier-burger.jpg" alt="Bier burger" loading="lazy" decoding="async"><figcaption><b>Bier burger</b><span>R$ 64</span></figcaption></figure><figure class="cd-card"><img src="img/menu-belle-meuniere.jpg" alt="A Belle Meunière" loading="lazy" decoding="async"><figcaption><b>A Belle Meunière</b><span>R$ 139</span></figcaption></figure><figure class="cd-card"><img src="img/menu-file-nhoque.jpg" alt="Filé com nhoque de mandioquinha" loading="lazy" decoding="async"><figcaption><b>Filé com nhoque de mandioquinha</b><span>R$ 139</span></figcaption></figure><figure class="cd-card"><img src="img/menu-caesar.jpg" alt="Caesar salad" loading="lazy" decoding="async"><figcaption><b>Caesar salad</b><span>R$ 67</span></figcaption></figure><figure class="cd-card"><img src="img/menu-petiscos.jpg" alt="Petiscos da casa" loading="lazy" decoding="async"><figcaption><b>Petiscos da casa</b><span>a partir de R$ 19</span></figcaption></figure></div>
+  <div class="cd-wrap cd-ctl"><button type="button" id="cdAnt" aria-label="Pratos anteriores">&#8592;</button><button type="button" id="cdProx" aria-label="Próximos pratos">&#8594;</button><div class="cd-prog" aria-hidden="true"><i id="cdBarra"></i></div></div>
+  <div class="cd-wrap">
+    <div class="cd-abas" role="tablist" aria-label="Categorias do cardápio"><button type="button" role="tab" id="cd-a0" aria-controls="cd-p0" aria-selected="true">Alemães</button><button type="button" role="tab" id="cd-a1" aria-controls="cd-p1" aria-selected="false" tabindex="-1">Entradas e petiscos</button><button type="button" role="tab" id="cd-a2" aria-controls="cd-p2" aria-selected="false" tabindex="-1">Carnes</button><button type="button" role="tab" id="cd-a3" aria-controls="cd-p3" aria-selected="false" tabindex="-1">Peixes</button><button type="button" role="tab" id="cd-a4" aria-controls="cd-p4" aria-selected="false" tabindex="-1">Massas e risotos</button><button type="button" role="tab" id="cd-a5" aria-controls="cd-p5" aria-selected="false" tabindex="-1">Sanduíches</button><button type="button" role="tab" id="cd-a6" aria-controls="cd-p6" aria-selected="false" tabindex="-1">Saladas</button><button type="button" role="tab" id="cd-a7" aria-controls="cd-p7" aria-selected="false" tabindex="-1">Kids e porções</button></div>
+    <div class="cd-painel" role="tabpanel" id="cd-p0" aria-labelledby="cd-a0"><h3>Alemães</h3><ul><li class="tem-foto"><img class="cd-mini" src="img/menu-jagerschnitzel.jpg" alt="" loading="lazy" decoding="async"><div><div class="cd-linha"><b>Jägerschnitzel</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 87</span><span>R$ 147 <small>2 pessoas</small></span></span></div><p>Fino filé de frango empanado com molho de cogumelos. Acompanha spätzle ou purê de batatas.</p></div></li><li class="tem-foto"><img class="cd-mini" src="img/menu-eisbein.jpg" alt="" loading="lazy" decoding="async"><div><div class="cd-linha"><b>Eisbein</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 139</span></span></div><p>Joelho de porco à pururuca, chucrute e batata sauté. Serve até 2 pessoas.</p></div></li><li><div><div class="cd-linha"><b>Kassler</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 109</span><span>R$ 194 <small>2 pessoas</small></span></span></div><p>Carré suíno defumado grelhado com molho de mostarda, batata sauté e chucrute.</p></div></li><li><div><div class="cd-linha"><b>Wiener Schnitzel</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 109</span></span></div><p>Escalope vienense com salada de batata.</p></div></li><li><div><div class="cd-linha"><b>Salsichão Biergarten</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 93</span></span></div><p>Salsichas weisswurst (branca) e/ou bockwurst (vermelha) grelhadas, batata sauté e chucrute.</p></div></li><li class="tem-foto"><img class="cd-mini" src="img/menu-selecao-alema.jpg" alt="" loading="lazy" decoding="async"><div><div class="cd-linha"><b>Seleção alemã</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 319</span></span></div><p>Wiener schnitzel, salsichão, eisbein, kassler, spätzle, chucrute e batata sauté. Serve até 3 pessoas.</p></div></li><li class="tem-foto"><img class="cd-mini" src="img/menu-marreco.jpg" alt="" loading="lazy" decoding="async"><div><div class="cd-linha"><b>Marreco com repolho roxo</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 219</span></span></div><p>Marreco recheado e assado, repolho roxo, purê de maçã e spätzle ou purê. Serve até 2 pessoas.</p></div></li></ul></div><div class="cd-painel" role="tabpanel" id="cd-p1" aria-labelledby="cd-a1"><h3>Entradas e petiscos</h3><ul><li><div><div class="cd-linha"><b>Hackepeter</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 139</span></span></div><p>Clássico tartar alemão de carne bovina, preparado à mesa com especiarias.</p></div></li><li><div><div class="cd-linha"><b>Burrata Biergarten</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 97</span></span></div><p>Burrata, pesto e tomate confit.</p></div></li><li><div><div class="cd-linha"><b>Salsichão Biergarten</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 89</span></span></div><p>Salsichas weisswurst (branca) e/ou bockwurst (vermelha) grelhadas.</p></div></li><li><div><div class="cd-linha"><b>Salsichas kalbsbratwurst</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 87</span></span></div><p>Cozidas ou fritas.</p></div></li><li><div><div class="cd-linha"><b>Linguiça recheada</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 119</span></span></div><p>Linguiça grelhada, recheada com queijo provolone.</p></div></li><li><div><div class="cd-linha"><b>Bolinho de aipim</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 69</span></span></div><p>Bolinho de aipim com linguiça Blumenau.</p></div></li><li><div><div class="cd-linha"><b>Mignon aperitivo acebolado 500 g</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 139</span></span></div></div></li><li><div><div class="cd-linha"><b>Barriga à pururuca</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 69</span></span></div></div></li><li><div><div class="cd-linha"><b>Escondidinho de carne de sol</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 59</span></span></div></div></li><li><div><div class="cd-linha"><b>Carne de sol</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 127</span></span></div><p>Com mandioca acebolada.</p></div></li><li><div><div class="cd-linha"><b>Kartoffel Biergarten</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 69</span></span></div><p>Batata frita com queijo cheddar e crispy de bacon.</p></div></li><li><div><div class="cd-linha"><b>Pretzel</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 19</span></span></div><p>Tradicional pão alemão salgado em forma de nó, do fornecedor oficial da Oktoberfest de Munique.</p></div></li><li><div><div class="cd-linha"><b>Fritas 500 g</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 49</span></span></div></div></li><li><div><div class="cd-linha"><b>Mini pastéis de carne</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 49</span></span></div><p>12 unidades.</p></div></li><li><div><div class="cd-linha"><b>Mini pastéis de brie com geleia de pimenta</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 59</span></span></div><p>12 unidades.</p></div></li><li><div><div class="cd-linha"><b>Calabresa acebolada com aipim frito</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 64</span></span></div></div></li></ul></div><div class="cd-painel" role="tabpanel" id="cd-p2" aria-labelledby="cd-a2"><h3>Carnes</h3><ul><li class="tem-foto"><img class="cd-mini" src="img/menu-file-nhoque.jpg" alt="" loading="lazy" decoding="async"><div><div class="cd-linha"><b>Filé com nhoque de mandioquinha</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 139</span></span></div><p>Mignon grelhado, molho roti e nhoque ao molho de queijo grana.</p></div></li><li><div><div class="cd-linha"><b>Escalopes à Michael Schumacher</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 129</span></span></div><p>Mignon grelhado, molho madeira com champignon e purê de batatas.</p></div></li><li><div><div class="cd-linha"><b>Pfeffersteak</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 129</span></span></div><p>Mignon grelhado, molho de pimenta verde, acompanhado de fritas.</p></div></li><li><div><div class="cd-linha"><b>Paillard de carne</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 99</span><span>R$ 189 <small>2 pessoas</small></span></span></div><p>Filé superfino (120 g) acompanhado de fettuccine Alfredo.</p></div></li><li class="tem-foto"><img class="cd-mini" src="img/menu-parmegiana.jpg" alt="" loading="lazy" decoding="async"><div><div class="cd-linha"><b>Parmegiana Biergarten</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 119</span><span>R$ 219 <small>2 pessoas</small></span></span></div><p>Mignon à milanesa, molho de tomate, mozzarella, parmesão, fritas e arroz.</p></div></li><li><div><div class="cd-linha"><b>Costelinha barbecue</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 109</span></span></div><p>Costelinha de porco com molho barbecue.</p></div></li></ul></div><div class="cd-painel" role="tabpanel" id="cd-p3" aria-labelledby="cd-a3"><h3>Peixes</h3><ul><li class="tem-foto"><img class="cd-mini" src="img/menu-belle-meuniere.jpg" alt="" loading="lazy" decoding="async"><div><div class="cd-linha"><b>A Belle Meunière</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 139</span></span></div><p>Peixe grelhado, molho de camarão, alcaparras, champignon e batata sauté.</p></div></li><li><div><div class="cd-linha"><b>Salmão grelhado</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 139</span></span></div><p>Com risoto de limão-siciliano e manteiga de ervas.</p></div></li><li><div><div class="cd-linha"><b>Salmão ao alho-poró</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 129</span></span></div><p>Salmão grelhado, molho de alho-poró e batatas gratinadas.</p></div></li></ul></div><div class="cd-painel" role="tabpanel" id="cd-p4" aria-labelledby="cd-a4"><h3>Massas e risotos</h3><p class="cd-nota">Massas: fettuccine, gnocchi ou penne.</p><ul><li class="tem-foto"><img class="cd-mini" src="img/menu-risoto-camarao.jpg" alt="" loading="lazy" decoding="async"><div><div class="cd-linha"><b>Risoto de camarão</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 109</span></span></div></div></li><li><div><div class="cd-linha"><b>Risoto cremoso de pera e gorgonzola</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 89</span></span></div></div></li><li><div><div class="cd-linha"><b>Massa ao sugo</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 69</span><span>R$ 99 <small>2 pessoas</small></span></span></div><p>Molho pomodoro.</p></div></li><li><div><div class="cd-linha"><b>Massa ao ragu de carne</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 79</span><span>R$ 119 <small>2 pessoas</small></span></span></div></div></li><li><div><div class="cd-linha"><b>Massa ao molho funghi</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 79</span><span>R$ 119 <small>2 pessoas</small></span></span></div></div></li></ul></div><div class="cd-painel" role="tabpanel" id="cd-p5" aria-labelledby="cd-a5"><h3>Sanduíches</h3><ul><li class="tem-foto"><img class="cd-mini" src="img/menu-bier-burger.jpg" alt="" loading="lazy" decoding="async"><div><div class="cd-linha"><b>Bier burger</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 64</span></span></div><p>Smash burger, queijo, picles, tomate, maionese, alface e fritas.</p></div></li><li><div><div class="cd-linha"><b>Dog alemão</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 49</span></span></div><p>Pão, salsicha (weisswurst ou bockwurst), chucrute e molho de tomate.</p></div></li><li><div><div class="cd-linha"><b>Sanduíche de linguiça Blumenau</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 63</span></span></div><p>Linguiça Blumenau grelhada, maionese, vinagrete, provolone e fritas.</p></div></li><li><div><div class="cd-linha"><b>Filé italiano</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 64</span></span></div><p>Pão italiano tostado, mignon, tomatinhos confitados, rúcula, maionese e queijo gratinado.</p></div></li></ul></div><div class="cd-painel" role="tabpanel" id="cd-p6" aria-labelledby="cd-a6"><h3>Saladas</h3><ul><li class="tem-foto"><img class="cd-mini" src="img/menu-caesar.jpg" alt="" loading="lazy" decoding="async"><div><div class="cd-linha"><b>Caesar salad</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 67</span></span></div><p>Alface romana, tiras de frango grelhado, parmesão ralado, croutons e molho caesar.</p></div></li><li><div><div class="cd-linha"><b>Bier Salat</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 64</span></span></div><p>Folhas verdes, mozzarella de búfala, balsâmico, tomate confitado e parma crocante.</p></div></li><li><div><div class="cd-linha"><b>Salada mista</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 49</span></span></div><p>Folhas verdes, radicchio, tomatinhos, cenoura e manga.</p></div></li></ul></div><div class="cd-painel" role="tabpanel" id="cd-p7" aria-labelledby="cd-a7"><h3>Kids e porções</h3><ul><li><div><div class="cd-linha"><b>Kids mignon</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 89</span></span></div><p>Mignon grelhado com arroz e fritas ou espaguete.</p></div></li><li><div><div class="cd-linha"><b>Porção de pão</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 25</span></span></div></div></li><li><div><div class="cd-linha"><b>Porção de arroz</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 25</span></span></div></div></li><li><div><div class="cd-linha"><b>Porção de bacon</b><i aria-hidden="true"></i><span class="cd-preco"><span>R$ 27</span></span></div></div></li></ul></div>
+    <p class="cd-fonte">Pratos e preços do cardápio do Biergarten (novembro de 2026). Valores podem mudar; confirme na casa.</p>
+  </div>
+<style>
+  .cd{background:var(--cd-fundo,#f3f1ec);color:var(--cd-tinta,#1b1b1b);padding:clamp(72px,10vw,120px) 0 clamp(60px,8vw,100px);overflow:hidden}
+  .cd-wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+  .cd-topo{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,60px);align-items:end}
+  .cd-rotulo{margin:0 0 10px;font-weight:700;color:var(--cd-suave,#666)}
+  .cd-h{font-family:var(--cd-fonte,Georgia,serif);font-size:clamp(2.6rem,6vw,5rem);line-height:.95;margin:0}
+  .cd-topo p{margin:0 0 12px;max-width:48ch}
+  .cd-selo{display:inline-block;border:1px dashed currentColor;padding:6px 12px;border-radius:3px;font-weight:600;font-size:.92rem}
+  .cd-links{display:flex;flex-wrap:wrap;gap:8px 22px}
+  .cd-links a{font-weight:700;text-underline-offset:5px}
+  .cd-trilho{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(36px,5vw,56px) clamp(20px,4vw,44px) 24px;scrollbar-width:none;cursor:grab;scroll-padding-left:clamp(20px,4vw,44px)}
+  .cd-trilho::-webkit-scrollbar{display:none}
+  .cd-card{flex:0 0 clamp(220px,25vw,330px);margin:0;scroll-snap-align:start}
+  .cd-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;pointer-events:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .cd-card:hover img{transform:scale(1.025)}
+  .cd-card figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 0;align-items:baseline}
+  .cd-card b{font-size:1.05rem}
+  .cd-card span{font-weight:700;white-space:nowrap}
+  .cd-ctl{display:flex;align-items:center;gap:10px;margin-bottom:clamp(36px,5vw,56px)}
+  .cd-ctl button{width:46px;height:46px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:1.1rem;cursor:pointer}
+  .cd-ctl button:hover{background:var(--cd-tinta,#1b1b1b);color:var(--cd-fundo,#fff)}
+  .cd-prog{flex:1;height:3px;background:var(--cd-linha,#d6d6d6);margin-left:12px;position:relative}
+  .cd-prog i{position:absolute;inset:0 auto 0 0;width:20%;background:var(--cd-tinta,#1b1b1b);transition:width .25s}
+  .cd-abas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;border-bottom:2px solid var(--cd-tinta,#1b1b1b)}
+  .cd-abas::-webkit-scrollbar{display:none}
+  .cd-abas button{flex:0 0 auto;padding:11px 16px;border:0;border-radius:3px 3px 0 0;background:transparent;color:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+  .cd-abas button[aria-selected="true"]{background:var(--cd-acento,#1b1b1b);color:var(--cd-acento-tinta,#fff)}
+  .cd-painel{padding-top:8px}
+  .cd-painel h3{font-family:var(--cd-fonte,Georgia,serif);font-size:1.8rem;margin:28px 0 4px}
+  .js .cd-painel h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .js .cd-painel[hidden]{display:none}
+  .cd-nota{margin:14px 0 0;color:var(--cd-suave,#666)}
+  .cd-painel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,5vw,64px)}
+  .cd-painel li{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--cd-linha,#d6d6d6)}
+  .cd-painel li>div{flex:1;min-width:0}
+  .cd-mini{width:64px;height:64px;object-fit:cover;border-radius:3px;flex:0 0 64px}
+  .cd-linha{display:flex;align-items:baseline;gap:10px}
+  .cd-linha b{font-size:1.05rem}
+  .cd-linha i{flex:1;border-bottom:1.5px dotted var(--cd-suave,#999);transform:translateY(-4px);min-width:14px}
+  .cd-preco{display:flex;flex-direction:column;align-items:flex-end;font-weight:700;white-space:nowrap}
+  .cd-preco small{font-weight:500;color:var(--cd-suave,#666)}
+  .cd-painel li p{margin:4px 0 0;color:var(--cd-suave,#666);font-size:.95rem;line-height:1.45}
+  .cd-fonte{margin:26px 0 0;font-size:.88rem;color:var(--cd-suave,#666)}
+  @media (max-width:900px){.cd-topo,.cd-painel ul{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.cd-card img{transition:none}}
+</style>
+<script>
+(function(){
+  var abas = [].slice.call(document.querySelectorAll('.cd-abas [role="tab"]'));
+  function abre(i, foco){
+    abas.forEach(function(a, k){
+      var on = k === i; a.setAttribute("aria-selected", on); a.tabIndex = on ? 0 : -1;
+      document.getElementById(a.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (foco) abas[i].focus();
+  }
+  abas.forEach(function(a, i){
+    a.addEventListener("click", function(){ abre(i); });
+    a.addEventListener("keydown", function(ev){
+      var n = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+      if (n) { ev.preventDefault(); abre((i + n + abas.length) % abas.length, true); }
+    });
+  });
+  if (abas.length) abre(0);
+  var t = document.getElementById("cdTrilho"); if (!t) return;
+  var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches, barra = document.getElementById("cdBarra"), parado = false;
+  function passo(){ var c = t.querySelector(".cd-card"); return c ? c.getBoundingClientRect().width + 20 : 300; }
+  function vai(n){
+    var max = t.scrollWidth - t.clientWidth;
+    if (n > 0 && t.scrollLeft >= max - 4) t.scrollTo({left: 0, behavior: calmo ? "auto" : "smooth"});
+    else t.scrollBy({left: n * passo(), behavior: calmo ? "auto" : "smooth"});
+  }
+  document.getElementById("cdAnt").onclick = function(){ vai(-1); };
+  document.getElementById("cdProx").onclick = function(){ vai(1); };
+  function prog(){ var max = t.scrollWidth - t.clientWidth, v = t.clientWidth / t.scrollWidth;
+    barra.style.width = (max > 0 ? (v + (1 - v) * t.scrollLeft / max) * 100 : 100) + "%"; }
+  t.addEventListener("scroll", prog, {passive: true}); addEventListener("resize", prog); prog();
+  ["pointerenter", "focusin", "touchstart"].forEach(function(ev){ t.addEventListener(ev, function(){ parado = true; }, {passive: true}); });
+  ["pointerleave", "focusout"].forEach(function(ev){ t.addEventListener(ev, function(){ parado = false; }); });
+  var visivel = false;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ visivel = es[0].isIntersecting; }).observe(t);
+  if (!calmo) setInterval(function(){ if (visivel && !parado && !document.hidden) vai(1); }, 3200);
+  var arr = null;
+  t.addEventListener("pointerdown", function(ev){ if (ev.pointerType !== "mouse") return; arr = {x: ev.clientX, s: t.scrollLeft}; t.style.scrollSnapType = "none"; t.style.cursor = "grabbing"; });
+  addEventListener("pointermove", function(ev){ if (arr) t.scrollLeft = arr.s - (ev.clientX - arr.x); });
+  addEventListener("pointerup", function(){ if (!arr) return; arr = null; t.style.scrollSnapType = ""; t.style.cursor = ""; });
+})();
+</script>
+</section>
+<!-- cardapio:fim -->
 
 
   <section class="ra" id="realidade-aumentada" aria-labelledby="titulo-ra">
