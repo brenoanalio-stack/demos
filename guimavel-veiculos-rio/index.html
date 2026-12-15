@@ -323,6 +323,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;ba
 .av-f{display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:10px;margin-top:28px}
 .inp{height:52px;border-radius:8px;border:1px solid var(--line);background:#fff;padding:0 14px;width:100%;font-size:15px;outline:0;transition:border-color .3s}.inp:focus{border-color:var(--blue)}
 .av-f .btn{grid-column:1/-1}
+.av>div{min-width:0}
+#ptabs{margin-top:24px;flex-wrap:wrap;overflow:visible}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.pf[hidden]{display:none}
+.pf label{display:grid;gap:6px;font:600 13px var(--b);color:var(--mu)}.pf .w,.pf .btn,.pf .nt{grid-column:1/-1}
+.pf select.inp{appearance:auto;padding-right:10px}.pf .nt{font-size:13px;color:var(--mu)}
+@media(max-width:520px){.pf{grid-template-columns:1fr}}
 .av-img{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:5/4;background:#000}
 .av-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
 .av-card{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(7,13,31,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border:1px solid rgba(255,255,255,.12)}
@@ -488,7 +494,7 @@ footer{background:var(--ink);color:#aab4cf;padding:40px 0 30px;position:relative
         <a href="#estilo"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span><span class="m-tx"><b><small>02</small>Por categoria</b><span>SUVs, sedãs, hatches, picapes, esportivos e motos.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
         <a href="#destaques"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="m-tx"><b><small>03</small>Destaques da semana</b><span>Os carros mais procurados e as novidades do pátio.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
         <a href="#loja"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-4.5h13L20 9"/><path d="M4 9h16v1.6a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 10.6z"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M10 20v-4.5h4V20"/></svg></span><span class="m-tx"><b><small>04</small>A loja por dentro</b><span>O showroom da Guimavel e nossos números.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
-        <a href="#avaliacao"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h13l-3.5-3.5M18 16H5l3.5 3.5"/></svg></span><span class="m-tx"><b><small>05</small>Avaliar meu usado</b><span>Use seu carro ou moto como entrada na troca.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
+        <a href="#avaliacao"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h13l-3.5-3.5M18 16H5l3.5 3.5"/></svg></span><span class="m-tx"><b><small>05</small>Financiamento e consignação</b><span>Simule, consigne ou avalie seu usado direto pelo WhatsApp.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
         <a href="#admin"><span class="m-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><span class="m-tx"><b><small>06</small>Área do vendedor</b><span>Acesso da equipe para cadastrar e editar veículos.</span></span><span class="m-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-arr"/></svg></span></a>
       </nav>
     </div>
@@ -615,10 +621,50 @@ footer{background:var(--ink);color:#aab4cf;padding:40px 0 30px;position:relative
   <div class="wrap">
     <div class="av">
       <div>
-        <p class="eb"><i>06</i> Avaliação do usado</p>
-        <h2 class="spl">Seu usado vale entrada no próximo</h2>
-        <p>Mande modelo, ano e quilometragem. A gente avalia na hora pelo WhatsApp e usa o valor como entrada no seu próximo carro.</p>
-        <form class="av-f" id="avf"><input class="inp" id="avm" placeholder="Modelo (ex: Onix LT)" required><input class="inp" id="avy" inputmode="numeric" placeholder="Ano"><input class="inp" id="avk" inputmode="numeric" placeholder="Km"><button class="btn btn-g" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Avaliar pelo WhatsApp</button></form>
+        <p class="eb"><i>06</i> Financiamento, consignação e avaliação</p>
+        <h2 id="ph2">Financie o carro sem sair de casa</h2>
+        <p id="pp">Escolha o carro, diga a entrada e o prazo. A simulação chega pelo WhatsApp da loja.</p>
+        <div class="tb" id="ptabs" role="tablist" aria-label="O que você precisa">
+          <button type="button" role="tab" data-k="fin" class="on" aria-selected="true">Financiamento</button><button type="button" role="tab" data-k="con" aria-selected="false">Consignação</button><button type="button" role="tab" data-k="ava" aria-selected="false">Avaliar meu usado</button><button type="button" role="tab" data-k="enc" aria-selected="false">Quero esse carro</button></div>
+        <form class="pf" data-k="fin" data-t="Olá! Quero simular um financiamento.">
+          <label class="w"><span>Carro de interesse</span><select class="inp" id="sv-fcar" data-l="Carro"></select></label>
+          <label><span>Entrada (R$)</span><input class="inp" id="sv-fent" data-l="Entrada (R$)" type="text" inputmode="numeric" placeholder="Ex: 15.000"></label>
+          <label><span>Prazo</span><select class="inp" id="sv-fpar" data-l="Prazo"><option>48x</option><option>12x</option><option>24x</option><option>36x</option><option>60x</option></select></label>
+          <label><span>Seu nome</span><input class="inp" id="sv-fnome" data-l="Seu nome" type="text" autocomplete="name" required></label>
+          <label><span>Data de nascimento</span><input class="inp" id="sv-fnasc" data-l="Data de nascimento" type="text" inputmode="numeric" placeholder="dd/mm/aaaa"></label>
+          <label><span>Tem CNH?</span><select class="inp" id="sv-fcnh" data-l="Tem CNH?"><option>Sim</option><option>Não</option></select></label>
+          <label><span>Tem carro para dar na troca?</span><select class="inp" id="sv-ftroca" data-l="Tem carro para dar na troca?"><option>Não</option><option>Sim</option></select></label>
+          <button class="btn btn-g" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Simular pelo WhatsApp</button>
+          <p class="nt">O CPF e os documentos o vendedor pede depois, na conversa.</p>
+        </form>
+        <form class="pf" data-k="con" data-t="Olá! Quero deixar meu veículo em consignação." hidden>
+          <label class="w"><span>Veículo (marca e modelo)</span><input class="inp" id="sv-cmod" data-l="Veículo (marca e modelo)" type="text" placeholder="Ex: Toyota Corolla XEi" required></label>
+          <label><span>Ano</span><input class="inp" id="sv-cano" data-l="Ano" type="text" inputmode="numeric"></label>
+          <label><span>Quilometragem</span><input class="inp" id="sv-ckm" data-l="Quilometragem" type="text" inputmode="numeric"></label>
+          <label><span>Quanto quer receber (R$)</span><input class="inp" id="sv-cval" data-l="Quanto quer receber (R$)" type="text" inputmode="numeric"></label>
+          <label><span>Seu nome</span><input class="inp" id="sv-cnome" data-l="Seu nome" type="text" autocomplete="name" required></label>
+          <button class="btn btn-g" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Consignar pelo WhatsApp</button>
+          <p class="nt">Depois é só mandar as fotos do veículo na conversa.</p>
+        </form>
+        <form class="pf" data-k="ava" data-t="Olá! Quero avaliar meu usado." hidden>
+          <label class="w"><span>Veículo (marca e modelo)</span><input class="inp" id="sv-amod" data-l="Veículo (marca e modelo)" type="text" placeholder="Ex: Onix LT" required></label>
+          <label><span>Ano</span><input class="inp" id="sv-aano" data-l="Ano" type="text" inputmode="numeric"></label>
+          <label><span>Quilometragem</span><input class="inp" id="sv-akm" data-l="Quilometragem" type="text" inputmode="numeric"></label>
+          <label><span>Usar como entrada?</span><select class="inp" id="sv-aent" data-l="Usar como entrada?"><option>Sim</option><option>Não</option><option>Ainda não sei</option></select></label>
+          <label><span>Seu nome</span><input class="inp" id="sv-anome" data-l="Seu nome" type="text" autocomplete="name" required></label>
+          <button class="btn btn-g" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Avaliar pelo WhatsApp</button>
+          <p class="nt">A avaliação é gratuita. Mande fotos do carro na conversa para agilizar.</p>
+        </form>
+        <form class="pf" data-k="enc" data-t="Olá! Não achei no estoque o carro que eu procuro." hidden>
+          <label><span>Tipo</span><select class="inp" id="sv-etipo" data-l="Tipo"><option>Carro</option><option>Moto</option><option>Picape</option></select></label>
+          <label><span>Câmbio</span><select class="inp" id="sv-ecam" data-l="Câmbio"><option>Indiferente</option><option>Automático</option><option>Manual</option></select></label>
+          <label class="w"><span>Marca e modelo que procura</span><input class="inp" id="sv-emod" data-l="Marca e modelo que procura" type="text" placeholder="Ex: Hyundai Creta" required></label>
+          <label><span>Ano a partir de</span><input class="inp" id="sv-eano" data-l="Ano a partir de" type="text" inputmode="numeric"></label>
+          <label><span>Até quanto (R$)</span><input class="inp" id="sv-epre" data-l="Até quanto (R$)" type="text" inputmode="numeric"></label>
+          <label><span>Seu nome</span><input class="inp" id="sv-enome" data-l="Seu nome" type="text" autocomplete="name" required></label>
+          <label><span>Algum detalhe? (cor, opcionais)</span><input class="inp" id="sv-eobs" data-l="Algum detalhe? (cor, opcionais)" type="text" ></label>
+          <button class="btn btn-g" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Pedir pelo WhatsApp</button>
+        </form>
       </div>
       <div class="av-img"><img id="avimg" src="img/carros/427620-1.jpg" alt="Renault Captur no showroom da Guimavel" loading="lazy"><div class="av-card"><div><b>Troca</b><span>carro ou moto</span></div><div><b>Financia</b><span>parcelas no seu bolso</span></div><div><b>Consigna</b><span>a gente vende pra você</span></div></div></div>
     </div>
@@ -938,7 +984,7 @@ function openAd(v,start=0){
   <div class="ft">${f('Ano',v.year)}${f('Quilometragem',kmTxt(v))}${f('Câmbio',v.gearbox)}${f('Combustível',v.fuel)}${f('Categoria',CATNAME[v.category]||v.category)}${f('Situação',v.status)}</div>
   ${v.details?`<p style="color:var(--mu)">${esc(v.details)}</p>`:''}
   <a class="btn btn-g" target="_blank" rel="noopener" href="${wa(carMsg(v))}">${IC.wa}Tenho interesse no WhatsApp</a>
-  <a class="btn btn-d" target="_blank" rel="noopener" href="${wa(`Olá! Quero simular o financiamento do ${v.brand} ${v.model}${v.year?' '+v.year:''}.`)}">Simular financiamento</a>
+  <button class="btn btn-d" type="button" onclick="finCar('${v.id}')">Simular financiamento</button>
   <button class="btn btn-d" id="adf">${FAV.has(String(v.id))?'♥ Nos favoritos':'♡ Salvar nos favoritos'}</button>
   <small style="color:var(--mu)">${esc(S.address)}</small></div></div>`;
  document.body.append(el);document.body.style.overflow='hidden';lenis&&lenis.stop();
@@ -1063,8 +1109,20 @@ $('#srt').onchange=e=>{F.sort=e.target.value;renderGrid()};
 $$('.tgl button').forEach(b=>b.onclick=()=>{F.view=b.dataset.v;$$('.tgl button').forEach(x=>x.classList.toggle('on',x===b));renderGrid()});
 $('#fopen').onclick=openF;$('#scrim').onclick=closeF;
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeF()}});
-$('#avf').onsubmit=e=>{e.preventDefault();const m=$('#avm').value.trim();if(!m){toast('Conte qual é o seu carro');return}
- open(wa(`Olá! Quero avaliar meu usado para dar de entrada: ${m}${$('#avy').value?' '+$('#avy').value:''}${$('#avk').value?', '+$('#avk').value+' km':''}.`),'_blank','noopener')};
+/* ===== abas de serviços: cada formulário vira uma mensagem pronta no WhatsApp ===== */
+const PH={fin:['Financie o carro sem sair de casa','Escolha o carro, diga a entrada e o prazo. A simulação chega pelo WhatsApp da loja.'],
+ con:['Deixe seu carro com a gente para vender','A Guimavel anuncia, mostra e cuida da venda. Conte qual é o veículo e mande as fotos na conversa.'],
+ ava:['Seu usado vale entrada no próximo','Mande modelo, ano e quilometragem. A avaliação é gratuita e o valor pode virar entrada.'],
+ enc:['Não achou o carro? A gente procura','Diga o que você procura e quanto quer pagar. A loja procura e responde pelo WhatsApp.']};
+const carList=()=>(typeof CARS!=='undefined'&&CARS&&CARS.length?CARS:DEMO).filter(x=>x.status!=='Vendido');
+function fillCars(){const s=$('#sv-fcar');if(!s)return;const v=s.value;s.innerHTML='<option value="">Ainda não escolhi</option>'+carList().map(x=>`<option value="${x.id}">${esc(x.brand+' '+x.model+(x.year?' '+x.year:''))} · ${esc(brl(x.price))}</option>`).join('');s.value=v}
+function ptab(k){$$('#ptabs button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$$('.pf').forEach(f=>f.hidden=f.dataset.k!==k);$('#ph2').textContent=PH[k][0];$('#pp').textContent=PH[k][1];if(k==='fin')fillCars()}
+$$('#ptabs button').forEach(b=>b.onclick=()=>ptab(b.dataset.k));
+$$('.pf').forEach(f=>f.onsubmit=e=>{e.preventDefault();const L=[f.dataset.t,''];
+ f.querySelectorAll('[data-l]').forEach(i=>{const val=i.id==='sv-fcar'?(i.selectedIndex>0?i.options[i.selectedIndex].text:'Ainda não escolhi'):i.value.trim();if(val)L.push(i.dataset.l.endsWith('?')?`${i.dataset.l} ${val}`:`${i.dataset.l}: ${val}`)});
+ open(wa(L.join('\n')),'_blank','noopener')});
+window.finCar=id=>{closeAd();ptab('fin');fillCars();$('#sv-fcar').value=String(id);const t=$('#avaliacao');lenis?lenis.scrollTo(t,{offset:-70}):t.scrollIntoView({behavior:'smooth'})};
+fillCars();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h==='#admin'){if(location.hash==='#admin'){e.preventDefault();showAdmin()}else closeMenu(true);return}if(h.length<2)return;
  if(h==='#top'){e.preventDefault();closeMenu();lenis?lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:'smooth'});return}
  const el=$(h);if(el){e.preventDefault();const was=menuOpen;closeMenu();setTimeout(()=>goTo(el),was?450:0)}});
@@ -1109,7 +1167,7 @@ function motion(){
  gsap.fromTo('#acc .ai',{y:80,opacity:0},{y:0,opacity:1,duration:1,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#acc',start:'top 85%'}});
  gsap.fromTo('.av-img',{clipPath:'inset(18% 0 0 0 round 24px)'},{clipPath:'inset(0% 0 0 0 round 24px)',ease:'none',scrollTrigger:{trigger:'.av-img',start:'top bottom',end:'top 30%',scrub:true}});
  gsap.fromTo('.av-img img',{scale:1.3},{scale:1.05,ease:'none',scrollTrigger:{trigger:'.av-img',start:'top bottom',end:'bottom top',scrub:true}});
- gsap.fromTo('.sv>div,.av-f>*',{opacity:0,y:40},{opacity:1,y:0,duration:.8,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.sv',start:'top 90%'}});
+ gsap.fromTo('.sv>div',{opacity:0,y:40},{opacity:1,y:0,duration:.8,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.sv',start:'top 90%'}});
  // conversa no WhatsApp
  ScrollTrigger.create({trigger:'#msgs',start:'top 75%',once:true,onEnter:chat});
  // rodapé
