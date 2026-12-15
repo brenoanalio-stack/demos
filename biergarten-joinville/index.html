@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biergarten Choperia | Cozinha alemã e chope em Joinville</title>
+<meta name="description" content="Choperia de culinária alemã no bairro Atiradores, em Joinville, desde 2001. Chope, petiscos, área externa e happy hour de segunda a sexta.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2233">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Biergarten Choperia",
+  "servesCuisine": "Alemã",
+  "image": "img/maps-1.jpg",
+  "telephone": "+55 47 3028-3771",
+  "email": "falecom@biergarten.com.br",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "R. Visc. de Taunay, 1183",
+    "addressLocality": "Joinville",
+    "addressRegion": "SC",
+    "postalCode": "89203-062",
+    "addressCountry": "BR"
+  },
+  "geo": {"@type": "GeoCoordinates", "latitude": -26.3094147, "longitude": -48.85449},
+  "foundingDate": "2001"
+}
+</script>
+<style>
+  :root{
+    --noite:#0f2233;
+    --noite-2:#162f45;
+    --azul:#2691ca;
+    --espuma:#f1f5f8;
+    --chope:#e3a33b;
+    --tinta:#16222d;
+    --cinza:#5d6b78;
+    --rautas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22'%3E%3Crect width='36' height='22' fill='%23ffffff'/%3E%3Cpath d='M18 0 36 11 18 22 0 11Z' fill='%232691ca'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--tinta);background:var(--espuma);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--chope);outline-offset:3px}
+  .gotica{font-family:"Grenze Gotisch",Georgia,serif;font-weight:700;line-height:.95;letter-spacing:.005em}
+  .faixa{height:22px;background:var(--rautas) repeat-x;background-size:36px 22px}
+
+  /* ---------- topo ---------- */
+  .topo{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);min-height:min(92vh,820px);background:var(--noite);color:#fff}
+  .topo-texto{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;gap:28px;justify-content:space-between}
+  .marca{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:600;font-size:.95rem}
+  .marca img{width:58px;height:58px;clip-path:circle(50%)}
+  .topo h1{font-size:clamp(3.4rem,6.8vw,6.8rem);margin:0;color:#fff}
+  .topo h1 span{display:block;font-family:"Instrument Sans",sans-serif;font-weight:500;font-size:clamp(1.05rem,1.6vw,1.3rem);letter-spacing:0;line-height:1.4;margin-top:18px;color:#c9d6e2;max-width:30ch}
+  .fatos{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.98rem;color:#dbe5ee}
+  .fatos li{display:flex;gap:12px;align-items:baseline;border-top:1px solid #2a4560;padding-top:10px}
+  .fatos b{color:#fff;font-weight:600;min-width:7.5em}
+  .acoes{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;background:var(--chope);color:var(--noite);font-weight:600;text-decoration:none;border-radius:3px;border:0}
+  .btn:hover{background:#efb558}
+  .btn svg{width:20px;height:20px}
+  .link-ligar{color:#fff;font-weight:500;text-underline-offset:5px}
+  .topo-foto{position:relative;margin:0;overflow:hidden}
+  .topo-foto img{width:100%;height:100%;object-fit:cover}
+  .topo-foto figcaption{position:absolute;left:0;bottom:0;background:var(--noite);color:#c9d6e2;font-size:.85rem;padding:8px 14px}
+
+  /* ---------- a casa ---------- */
+  .casa{max-width:1180px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,90px);align-items:center}
+  .casa h2,.mesa h2,.visita h2{font-size:clamp(2.4rem,4.6vw,3.6rem);margin:0 0 24px;color:var(--noite)}
+  .casa p{max-width:58ch;margin:0 0 18px}
+  .casa .destaque{font-size:1.2rem;color:var(--noite)}
+  .bolachas-casa{position:relative;aspect-ratio:1/1.05}
+  .bolacha{border-radius:50%;clip-path:circle(46%);margin:0}
+  .bolachas-casa .grande{position:absolute;width:78%;right:0;top:0}
+  .bolachas-casa .pequena{position:absolute;width:46%;left:0;bottom:0;transform:rotate(-7deg)}
+  .bolachas-casa figcaption{position:absolute;left:48%;bottom:4%;font-size:.88rem;color:var(--cinza);max-width:16ch}
+
+  /* ---------- happy hour ---------- */
+  .happy{background:var(--noite);color:#fff;padding:clamp(64px,9vw,110px) 0 0;overflow:hidden}
+  .happy-cab{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:30px;align-items:end}
+  .happy h2{font-size:clamp(2.4rem,4.6vw,3.6rem);margin:0}
+  .hora{font-size:clamp(4.2rem,11vw,9rem);color:var(--chope);margin:0;white-space:nowrap}
+  .happy-cab p{margin:0;color:#c9d6e2;max-width:36ch}
+  .mesa-bolachas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,2vw,26px);max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,70px) clamp(20px,4vw,40px) clamp(48px,6vw,80px)}
+  .mesa-bolachas .bolacha{width:100%}
+  .mesa-bolachas .bolacha:nth-child(odd){transform:rotate(-5deg) translateY(10px)}
+  .mesa-bolachas .bolacha:nth-child(even){transform:rotate(6deg) translateY(-8px)}
+
+  /* ---------- na mesa ---------- */
+  .mesa{max-width:1180px;margin:0 auto;padding:clamp(64px,9vw,110px) clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px)}
+  .mesa p{margin:0 0 18px;max-width:52ch}
+  .mesa-lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--noite)}
+  .mesa-lista li{display:grid;grid-template-columns:11rem 1fr;gap:18px;padding:18px 0;border-bottom:1px solid #cfd9e1}
+  .mesa-lista b{font-weight:600;color:var(--noite)}
+  .confirmar{background:#fff7e6;border-left:4px solid var(--chope);padding:2px 8px;font-weight:600}
+
+  /* ---------- visita ---------- */
+  .visita{background:#fff}
+  .visita-in{max-width:1180px;margin:0 auto;padding:clamp(64px,9vw,110px) clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,70px)}
+  .visita dl{margin:0 0 28px;display:grid;grid-template-columns:8.5rem 1fr;gap:14px 18px}
+  .visita dt{font-weight:600;color:var(--noite)}
+  .visita dd{margin:0}
+  .mapa{border:0;width:100%;height:100%;min-height:420px;filter:saturate(.85)}
+
+  footer{background:var(--noite);color:#9fb2c4;font-size:.9rem}
+  .rodape{max-width:1180px;margin:0 auto;padding:36px clamp(20px,4vw,40px) 40px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+  .rodape strong{color:#fff;font-family:"Grenze Gotisch",serif;font-size:1.7rem;font-weight:700}
+
+  /* botão fixo de reserva (celular) */
+  .zap-fixo{display:none;position:fixed;right:16px;bottom:16px;z-index:10;align-items:center;gap:10px;padding:14px 18px;background:#1f8a4c;color:#fff;font-weight:600;text-decoration:none;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .zap-fixo svg{width:22px;height:22px}
+
+  @media (max-width:880px){
+    .topo{grid-template-columns:1fr;min-height:0}
+    .topo-foto{order:-1;height:46vh;min-height:260px}
+    .casa,.mesa,.visita-in,.happy-cab{grid-template-columns:1fr}
+    .bolachas-casa{max-width:440px;width:100%;margin:0 auto}
+    .mesa-bolachas{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .zap-fixo{display:inline-flex}
+    .rodape{padding-bottom:96px}
+    .mesa-lista li{grid-template-columns:1fr;gap:4px}
+    .visita dl{grid-template-columns:1fr;gap:2px}
+    .visita dd{margin-bottom:12px}
+    .mapa{min-height:320px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-texto">
+    <a class="marca" href="#a-casa">
+      <img src="img/site-2.png" alt="Logo do Biergarten" width="477" height="479">
+      Choperia em Joinville
+    </a>
+    <div>
+      <h1 class="gotica">Biergarten<span>Cozinha alemã, chope gelado e área externa na Via Gastronômica, desde 2001.</span></h1>
+    </div>
+    <ul class="fatos">
+      <li><b>Google</b> Nota 4,6</li>
+      <li><b>Happy hour</b> Segunda a sexta, das 16h às 19h</li>
+      <li><b>Endereço</b> R. Visconde de Taunay, 1183, Atiradores</li>
+    </ul>
+    <div class="acoes">
+      <a class="btn" href="https://wa.me/5547991616211?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20Biergarten." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg>
+        Reservar pelo WhatsApp
+      </a>
+      <a class="link-ligar" href="tel:+554730283771">ou ligue (47) 3028-3771</a>
+    </div>
+  </div>
+  <figure class="topo-foto">
+    <img src="img/maps-1.jpg" alt="Salão do Biergarten com mesas de madeira sob o telhado de vigas aparentes" width="1600" height="1200" fetchpriority="high">
+    <figcaption>O salão, aberto para a área externa</figcaption>
+  </figure>
+</header>
+<div class="faixa" role="presentation"></div>
+
+<main>
+  <section class="casa" id="a-casa">
+    <div>
+      <h2 class="gotica">Um jardim da cerveja no Atiradores</h2>
+      <p class="destaque">Biergarten quer dizer, ao pé da letra, “jardim da cerveja”: um lugar sem cerimônia, onde amigos e famílias se juntam em volta da mesa.</p>
+      <p>A casa abriu em 2001 trazendo a culinária e a cultura alemã para Joinville. Ficou conhecida como a choperia oficial da cidade e ajudou a firmar a Via Gastronômica como ponto de encontro.</p>
+      <p>O ambiente é rústico, de madeira, com área externa para quem prefere o ar livre.</p>
+    </div>
+    <div class="bolachas-casa">
+      <img class="bolacha grande" src="img/site-9.jpg" alt="Fachada do Biergarten à noite, com luzes penduradas e árvores no jardim" width="479" height="479" loading="lazy">
+      <img class="bolacha pequena" src="img/site-13.jpg" alt="Trenzinho em miniatura sobre os trilhos dentro do Biergarten" width="479" height="479" loading="lazy">
+      <figcaption>O trenzinho que roda pela casa</figcaption>
+    </div>
+  </section>
+
+  <section class="happy" id="happy-hour" aria-labelledby="titulo-happy">
+    <div class="happy-cab">
+      <div>
+        <h2 class="gotica" id="titulo-happy">Happy hour, de segunda a sexta</h2>
+        <p class="hora gotica">16h às 19h</p>
+      </div>
+      <p>Para sair do trabalho direto para o chope. Não vale em feriados.</p>
+    </div>
+    <div class="mesa-bolachas" aria-label="Chopes e drinks servidos no Biergarten">
+      <img class="bolacha" src="img/site-10.jpg" alt="Taça de chope claro com espuma" width="479" height="479" loading="lazy">
+      <img class="bolacha" src="img/site-7.jpg" alt="Drink vermelho com frutas vermelhas e alecrim" width="479" height="479" loading="lazy">
+      <img class="bolacha" src="img/site-4.jpg" alt="Cálice de chope sobre a bolacha da casa" width="479" height="479" loading="lazy">
+      <img class="bolacha" src="img/site-8.jpg" alt="Drink amarelo com maracujá" width="479" height="479" loading="lazy">
+      <img class="bolacha" src="img/site-6.jpg" alt="Drink com gelo e frutas vistas de cima" width="479" height="479" loading="lazy">
+      <img class="bolacha" src="img/site-5.jpg" alt="Copo com creme e folhas de hortelã" width="479" height="479" loading="lazy">
+    </div>
+    <div class="faixa" role="presentation"></div>
+  </section>
+
+  <section class="mesa" id="cardapio">
+    <div>
+      <h2 class="gotica">O que vai à mesa</h2>
+      <p>Petiscos e pratos da cozinha alemã, cervejas artesanais e drinks da casa.</p>
+      <p>Para grupos grandes, vale reservar antes pelo WhatsApp ou pelo telefone.</p>
+    </div>
+    <ul class="mesa-lista">
+      <li><b>Cozinha</b><span>Petiscos e pratos alemães</span></li>
+      <li><b>No copo</b><span>Chope e cervejas artesanais</span></li>
+      <li><b>Cardápio completo</b><span class="confirmar">[A CONFIRMAR: pratos e preços do cardápio]</span></li>
+    </ul>
+  </section>
+
+  <section class="visita" id="visita">
+    <div class="visita-in">
+      <div>
+        <h2 class="gotica">Como chegar</h2>
+        <dl>
+          <dt>Endereço</dt>
+          <dd>R. Visconde de Taunay, 1183<br>Atiradores, Joinville (SC)<br>CEP 89203-062</dd>
+          <dt>Horário</dt>
+          <dd>Terça: 11h30 às 23h<br><span class="confirmar">[A CONFIRMAR: horário dos outros dias]</span></dd>
+          <dt>Happy hour</dt>
+          <dd>Segunda a sexta, 16h às 19h (exceto feriados)</dd>
+          <dt>Reservas</dt>
+          <dd><a href="https://wa.me/5547991616211?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20Biergarten." target="_blank" rel="noopener">WhatsApp (47) 99161-6211</a><br><a href="tel:+554730283771">(47) 3028-3771</a><br><a href="mailto:falecom@biergarten.com.br">falecom@biergarten.com.br</a></dd>
+        </dl>
+      </div>
+      <iframe class="mapa" title="Mapa do Biergarten em Joinville" src="https://www.google.com/maps?q=Biergarten%2C%20R.%20Visc.%20de%20Taunay%2C%201183%20-%20Atiradores%2C%20Joinville%20-%20SC&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="faixa" role="presentation"></div>
+  <div class="rodape">
+    <div><strong>Biergarten</strong><br>Choperia em Joinville desde 2001</div>
+    <p>Demonstração criada pela NextDuo. Informações públicas do Google e do site atual.</p>
+  </div>
+</footer>
+
+<a class="zap-fixo" href="https://wa.me/5547991616211?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20Biergarten." target="_blank" rel="noopener" aria-label="Reservar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg>
+  <span>Reservar</span>
+</a>
+
+</body>
+</html>
