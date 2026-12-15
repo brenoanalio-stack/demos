@@ -1124,7 +1124,7 @@ function chat(){const ms=$$('#msgs .m'),ty=$('#typ');let t=200;ms.forEach(m=>{if
 function intro(){
  const ld=$('#ld');if(!ld)return;
  if(!G||location.hash==='#admin'){ld.remove();if(G){gsap.set('.h-dark',{opacity:.12});gsap.set('.h-gl',{opacity:.85})}return}
- $('#ldl').innerHTML=[...'SANTA CLARA'].map(c=>`<span>${c===' '?' ':c}</span>`).join('');
+ $('#ldl').innerHTML=[...'GUIMAVEL'].map(c=>`<span>${c===' '?' ':c}</span>`).join('');
  gsap.set('.h-copy h1 .l>span',{yPercent:110});gsap.set(['.h-copy .eb','.h-copy .fi','.h-scroll'],{opacity:0,y:20});gsap.set('.h-dark',{opacity:1});gsap.set('.h-car-in',{scale:1.18});gsap.set('#hword',{opacity:0});
  const p={n:0},tl=gsap.timeline();
  tl.fromTo('#ldl span',{yPercent:110},{yPercent:0,duration:.8,stagger:.035,ease:'power4.out'})
