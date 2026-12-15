@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0f2233">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,188 +33,289 @@
 </script>
 <style>
   :root{
-    --noite:#0f2233;
-    --noite-2:#162f45;
-    --azul:#2691ca;
-    --espuma:#f1f5f8;
-    --chope:#e3a33b;
-    --tinta:#16222d;
-    --cinza:#5d6b78;
+    --noite:#0f2233; --noite-2:#17314a; --azul:#2691ca; --espuma:#eef3f6; --chope:#e8a93c; --tinta:#16222d; --cinza:#5d6b78;
     --rautas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22'%3E%3Crect width='36' height='22' fill='%23ffffff'/%3E%3Cpath d='M18 0 36 11 18 22 0 11Z' fill='%232691ca'/%3E%3C/svg%3E");
+    --sai:cubic-bezier(.2,.7,.2,1);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--tinta);background:var(--espuma);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--tinta);background:var(--noite);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{display:block;max-width:100%;height:auto}
   a{color:inherit}
+  button{font:inherit}
   :focus-visible{outline:3px solid var(--chope);outline-offset:3px}
-  .gotica{font-family:"Grenze Gotisch",Georgia,serif;font-weight:700;line-height:.95;letter-spacing:.005em}
+  .g{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:.92}
   .faixa{height:22px;background:var(--rautas) repeat-x;background-size:36px 22px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
 
-  /* ---------- topo ---------- */
-  .topo{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);min-height:min(92vh,820px);background:var(--noite);color:#fff}
-  .topo-texto{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;gap:28px;justify-content:space-between}
-  .marca{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:600;font-size:.95rem}
-  .marca img{width:58px;height:58px;clip-path:circle(50%)}
-  .topo h1{font-size:clamp(3.4rem,6.8vw,6.8rem);margin:0;color:#fff}
-  .topo h1 span{display:block;font-family:"Instrument Sans",sans-serif;font-weight:500;font-size:clamp(1.05rem,1.6vw,1.3rem);letter-spacing:0;line-height:1.4;margin-top:18px;color:#c9d6e2;max-width:30ch}
-  .fatos{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.98rem;color:#dbe5ee}
-  .fatos li{display:flex;gap:12px;align-items:baseline;border-top:1px solid #2a4560;padding-top:10px}
-  .fatos b{color:#fff;font-weight:600;min-width:7.5em}
-  .acoes{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;background:var(--chope);color:var(--noite);font-weight:600;text-decoration:none;border-radius:3px;border:0}
-  .btn:hover{background:#efb558}
+  /* ---------- barra ---------- */
+  .barra{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:14px clamp(16px,3vw,36px);color:#fff;transition:background .35s,padding .35s}
+  .barra.cheia{background:rgba(15,34,51,.94);padding-top:9px;padding-bottom:9px}
+  .barra .marca{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:"Grenze Gotisch",serif;font-weight:800;font-size:1.55rem}
+  .barra .marca img{width:40px;height:40px;clip-path:circle(50%)}
+  .barra nav{margin-left:auto;display:flex;gap:26px;font-size:.95rem;font-weight:500}
+  .barra nav a{text-decoration:none;opacity:.85}
+  .barra nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:var(--chope);color:var(--noite);font-weight:700;text-decoration:none;border-radius:3px;border:0;cursor:pointer;transition:transform .2s,background .2s}
+  .btn:hover{background:#f3bb5c;transform:translateY(-2px)}
   .btn svg{width:20px;height:20px}
-  .link-ligar{color:#fff;font-weight:500;text-underline-offset:5px}
-  .topo-foto{position:relative;margin:0;overflow:hidden}
-  .topo-foto img{width:100%;height:100%;object-fit:cover}
-  .topo-foto figcaption{position:absolute;left:0;bottom:0;background:var(--noite);color:#c9d6e2;font-size:.85rem;padding:8px 14px}
+  .barra .btn{padding:10px 16px;font-size:.92rem}
 
-  /* ---------- a casa ---------- */
-  .casa{max-width:1180px;margin:0 auto;padding:clamp(64px,9vw,120px) clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,90px);align-items:center}
-  .casa h2,.mesa h2,.visita h2{font-size:clamp(2.4rem,4.6vw,3.6rem);margin:0 0 24px;color:var(--noite)}
-  .casa p{max-width:58ch;margin:0 0 18px}
-  .casa .destaque{font-size:1.2rem;color:var(--noite)}
-  .bolachas-casa{position:relative;aspect-ratio:1/1.05}
-  .bolacha{border-radius:50%;clip-path:circle(46%);margin:0}
-  .bolachas-casa .grande{position:absolute;width:78%;right:0;top:0}
-  .bolachas-casa .pequena{position:absolute;width:46%;left:0;bottom:0;transform:rotate(-7deg)}
-  .bolachas-casa figcaption{position:absolute;left:48%;bottom:4%;font-size:.88rem;color:var(--cinza);max-width:16ch}
+  /* ---------- abertura ---------- */
+  .abertura{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+  .abertura .fundo{position:absolute;inset:-6% 0 0;will-change:transform}
+  .abertura .fundo img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-out both}
+  .abertura::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,34,51,.55) 0%,rgba(15,34,51,.15) 35%,rgba(15,34,51,.92) 88%)}
+  @keyframes kb{from{transform:scale(1.18)}to{transform:scale(1.02)}}
+  .abertura .conteudo{position:relative;z-index:2;width:100%;padding-bottom:clamp(70px,11vh,120px)}
+  .selo{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;color:#d6e3ee;margin-bottom:12px}
+  .selo i{width:28px;height:2px;background:var(--chope)}
+  .abertura h1{font-size:clamp(4.6rem,17vw,15rem);margin:0;letter-spacing:-.01em;line-height:.82}
+  .abertura h1 .l{display:inline-block}
+  .js .abertura h1 .l{opacity:0;transform:translateY(.45em) rotate(4deg);animation:sobe .9s var(--sai) forwards}
+  @keyframes sobe{to{opacity:1;transform:none}}
+  .abertura .linha{display:flex;flex-wrap:wrap;gap:22px 48px;align-items:flex-end;justify-content:space-between;margin-top:26px}
+  .abertura p.sub{margin:0;font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:34ch;color:#e2eaf1}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .chip{border:1px solid rgba(255,255,255,.35);padding:7px 12px;font-size:.88rem;border-radius:3px;background:rgba(15,34,51,.35)}
+  .chip b{color:var(--chope)}
+  .acoes{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+  .ligar{color:#fff;font-weight:600;text-underline-offset:5px}
+  .role{position:absolute;z-index:2;left:50%;bottom:18px;transform:translateX(-50%);color:#c9d6e2;font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .role span{width:2px;height:34px;background:linear-gradient(var(--chope),transparent);animation:gota 1.8s ease-in-out infinite}
+  @keyframes gota{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-  /* ---------- happy hour ---------- */
-  .happy{background:var(--noite);color:#fff;padding:clamp(64px,9vw,110px) 0 0;overflow:hidden}
-  .happy-cab{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:30px;align-items:end}
-  .happy h2{font-size:clamp(2.4rem,4.6vw,3.6rem);margin:0}
-  .hora{font-size:clamp(4.2rem,11vw,9rem);color:var(--chope);margin:0;white-space:nowrap}
-  .happy-cab p{margin:0;color:#c9d6e2;max-width:36ch}
-  .mesa-bolachas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,2vw,26px);max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,70px) clamp(20px,4vw,40px) clamp(48px,6vw,80px)}
-  .mesa-bolachas .bolacha{width:100%}
-  .mesa-bolachas .bolacha:nth-child(odd){transform:rotate(-5deg) translateY(10px)}
-  .mesa-bolachas .bolacha:nth-child(even){transform:rotate(6deg) translateY(-8px)}
+  /* ---------- faixa em movimento ---------- */
+  .marquee{background:var(--azul);color:#fff;overflow:hidden;border-block:3px solid #fff}
+  .marquee .trilho{display:flex;width:max-content;animation:corre 32s linear infinite}
+  .marquee span{display:flex;align-items:center;gap:28px;padding:14px;white-space:nowrap;font-family:"Grenze Gotisch",serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.2rem)}
+  .marquee svg{width:20px;height:20px;flex:none}
+  @keyframes corre{to{transform:translateX(-50%)}}
 
-  /* ---------- na mesa ---------- */
-  .mesa{max-width:1180px;margin:0 auto;padding:clamp(64px,9vw,110px) clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px)}
-  .mesa p{margin:0 0 18px;max-width:52ch}
-  .mesa-lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--noite)}
-  .mesa-lista li{display:grid;grid-template-columns:11rem 1fr;gap:18px;padding:18px 0;border-bottom:1px solid #cfd9e1}
-  .mesa-lista b{font-weight:600;color:var(--noite)}
-  .confirmar{background:#fff7e6;border-left:4px solid var(--chope);padding:2px 8px;font-weight:600}
+  /* ---------- a casa (folha que sobe) ---------- */
+  .folha{position:relative;z-index:3;background:var(--espuma);border-radius:28px 28px 0 0;margin-top:-28px;padding:clamp(72px,10vw,130px) 0}
+  .casa{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,90px);align-items:center}
+  .rotulo{display:flex;align-items:center;gap:12px;color:var(--azul);font-weight:700;font-size:.95rem;margin-bottom:14px}
+  .rotulo::before{content:"";width:30px;height:2px;background:currentColor}
+  .folha h2,.secao h2,.visita h2{font-size:clamp(2.8rem,6vw,5rem);margin:0 0 26px;color:var(--noite)}
+  .casa p{max-width:56ch;margin:0 0 18px}
+  .casa .destaque{font-size:1.25rem;color:var(--noite)}
+  .bolacha{border-radius:50%;clip-path:circle(46%)}
+  .mesa-casa{position:relative;aspect-ratio:1/1.08;margin:0}
+  .mesa-casa .grande{position:absolute;width:80%;right:0;top:0;rotate:var(--giro,0deg)}
+  .mesa-casa .pequena{position:absolute;width:46%;left:0;bottom:2%;rotate:calc(var(--giro,0deg) * -1.6 - 8deg)}
+  .mesa-casa figcaption{position:absolute;left:49%;bottom:6%;font-size:.9rem;color:var(--cinza);max-width:15ch}
+  .numeros{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(56px,8vw,96px);border-top:2px solid var(--noite)}
+  .numeros div{padding:24px 18px 0 0}
+  .numeros strong{display:block;font-family:"Grenze Gotisch",serif;font-weight:800;font-size:clamp(3rem,7vw,5.6rem);line-height:1;color:var(--noite)}
+  .numeros span{color:var(--cinza);font-size:.98rem}
 
-  /* ---------- visita ---------- */
-  .visita{background:#fff}
-  .visita-in{max-width:1180px;margin:0 auto;padding:clamp(64px,9vw,110px) clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,70px)}
-  .visita dl{margin:0 0 28px;display:grid;grid-template-columns:8.5rem 1fr;gap:14px 18px}
+  /* ---------- happy hour (carrossel) ---------- */
+  .happy{background:var(--noite);color:#fff;padding:clamp(72px,10vw,120px) 0 0;overflow:hidden}
+  .happy-topo{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+  .happy .rotulo{color:var(--chope)}
+  .happy h2{font-size:clamp(2.6rem,5.4vw,4.4rem);margin:0;color:#fff}
+  .happy-topo .hora{font-size:clamp(4.4rem,12vw,10rem);color:var(--chope);margin:6px 0 0;white-space:nowrap}
+  .happy-topo p{margin:0 0 14px;color:#c9d6e2;max-width:30ch}
+  .setas{display:flex;gap:10px}
+  .setas button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+  .setas button:hover{background:#fff;color:var(--noite)}
+  .setas svg{width:20px;height:20px}
+  .carrossel{display:flex;gap:clamp(16px,2.4vw,34px);overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(40px,5vw,64px) clamp(20px,4vw,44px) 36px;scrollbar-width:none;cursor:grab}
+  .carrossel::-webkit-scrollbar{display:none}
+  .carrossel .item{flex:0 0 clamp(210px,24vw,330px);scroll-snap-align:start;margin:0;transition:transform .5s var(--sai)}
+  .carrossel .item:nth-child(odd){transform:rotate(-4deg)}
+  .carrossel .item:nth-child(even){transform:rotate(5deg) translateY(16px)}
+  .carrossel .item:hover{transform:rotate(0) scale(1.04)}
+  .carrossel img{pointer-events:none}
+  .progresso{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,44px) clamp(50px,6vw,80px)}
+  .progresso div{height:3px;background:#2a4560;position:relative}
+  .progresso i{position:absolute;left:0;top:0;height:100%;width:20%;background:var(--chope);transition:width .2s}
+
+  /* ---------- mesa ---------- */
+  .secao{background:var(--espuma);padding:clamp(72px,10vw,120px) 0}
+  .mesa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px)}
+  .mesa p{margin:0 0 18px;max-width:50ch}
+  .lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--noite)}
+  .lista li{display:grid;grid-template-columns:11rem 1fr;gap:18px;padding:20px 0;border-bottom:1px solid #cfd9e1}
+  .lista b{font-weight:600;color:var(--noite)}
+  .confirmar{background:#fff3d9;border-left:4px solid var(--chope);padding:2px 8px;font-weight:600}
+
+  /* ---------- salão (foto grande com parallax) ---------- */
+  .salao{position:relative;height:clamp(380px,70vh,640px);overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+  .salao img{position:absolute;left:0;top:-12%;width:100%;height:124%;max-width:none;object-fit:cover;will-change:transform}
+  .salao::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(15,34,51,.85))}
+  .salao .wrap{position:relative;z-index:2;width:100%}
+  .salao p{margin:0 0 clamp(30px,5vw,56px);font-family:"Grenze Gotisch",serif;font-weight:800;font-size:clamp(2.2rem,5vw,4.2rem);line-height:1;max-width:16ch}
+
+  /* ---------- como chegar ---------- */
+  .visita{background:#fff;padding:clamp(72px,10vw,120px) 0}
+  .visita-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,70px)}
+  .visita dl{margin:0 0 30px;display:grid;grid-template-columns:8.5rem 1fr;gap:14px 18px}
   .visita dt{font-weight:600;color:var(--noite)}
   .visita dd{margin:0}
-  .mapa{border:0;width:100%;height:100%;min-height:420px;filter:saturate(.85)}
+  .mapa{border:0;width:100%;height:100%;min-height:440px}
 
-  footer{background:var(--noite);color:#9fb2c4;font-size:.9rem}
-  .rodape{max-width:1180px;margin:0 auto;padding:36px clamp(20px,4vw,40px) 40px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
-  .rodape strong{color:#fff;font-family:"Grenze Gotisch",serif;font-size:1.7rem;font-weight:700}
+  footer{background:var(--noite);color:#9fb2c4;font-size:.92rem;overflow:hidden}
+  .prost{font-family:"Grenze Gotisch",serif;font-weight:900;font-size:clamp(6rem,24vw,22rem);line-height:.8;color:var(--noite-2);margin:40px 0 0;white-space:nowrap;text-align:center;user-select:none}
+  .rodape{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;padding-top:30px;padding-bottom:40px;border-top:1px solid #2a4560}
+  .rodape strong{color:#fff;font-family:"Grenze Gotisch",serif;font-size:1.7rem}
 
-  /* botão fixo de reserva (celular) */
-  .zap-fixo{display:none;position:fixed;right:16px;bottom:16px;z-index:10;align-items:center;gap:10px;padding:14px 18px;background:#1f8a4c;color:#fff;font-weight:600;text-decoration:none;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .zap-fixo{display:none;position:fixed;right:16px;bottom:16px;z-index:30;align-items:center;gap:10px;padding:14px 18px;background:#1f8a4c;color:#fff;font-weight:700;text-decoration:none;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
   .zap-fixo svg{width:22px;height:22px}
 
-  @media (max-width:880px){
-    .topo{grid-template-columns:1fr;min-height:0}
-    .topo-foto{order:-1;height:46vh;min-height:260px}
-    .casa,.mesa,.visita-in,.happy-cab{grid-template-columns:1fr}
-    .bolachas-casa{max-width:440px;width:100%;margin:0 auto}
-    .mesa-bolachas{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .zap-fixo{display:inline-flex}
-    .rodape{padding-bottom:96px}
-    .mesa-lista li{grid-template-columns:1fr;gap:4px}
+  /* revelação ao rolar (só com JS) */
+  .js [data-rv]{opacity:0;translate:0 34px;transition:opacity .9s var(--sai),translate .9s var(--sai),scale .9s var(--sai);transition-delay:var(--d,0s)}
+  .js [data-rv].on{opacity:1;translate:0 0}
+  .js [data-rv="giro"]{translate:0 40px;scale:.85}
+  .js [data-rv="giro"].on{translate:0 0;scale:1}
+
+  @media (max-width:900px){
+    .barra nav{display:none}
+    .barra .btn{display:none}
+    .casa,.mesa,.visita-in{grid-template-columns:1fr}
+    .mesa-casa{max-width:460px;width:100%;margin:0 auto}
+    .numeros div{padding-right:8px}
+    .numeros span{font-size:.85rem;display:block;line-height:1.3}
+    .lista li{grid-template-columns:1fr;gap:4px}
     .visita dl{grid-template-columns:1fr;gap:2px}
     .visita dd{margin-bottom:12px}
     .mapa{min-height:320px}
+    .zap-fixo{display:inline-flex}
+    .rodape{padding-bottom:96px}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js [data-rv],.js .abertura h1 .l{opacity:1!important;translate:none!important;scale:none!important;transform:none!important}
+  }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 
-<header class="topo">
-  <div class="topo-texto">
-    <a class="marca" href="#a-casa">
-      <img src="img/site-2.png" alt="Logo do Biergarten" width="477" height="479">
-      Choperia em Joinville
-    </a>
-    <div>
-      <h1 class="gotica">Biergarten<span>Cozinha alemã, chope gelado e área externa na Via Gastronômica, desde 2001.</span></h1>
-    </div>
-    <ul class="fatos">
-      <li><b>Google</b> Nota 4,6</li>
-      <li><b>Happy hour</b> Segunda a sexta, das 16h às 19h</li>
-      <li><b>Endereço</b> R. Visconde de Taunay, 1183, Atiradores</li>
-    </ul>
-    <div class="acoes">
-      <a class="btn" href="https://wa.me/5547991616211?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20Biergarten." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg>
-        Reservar pelo WhatsApp
-      </a>
-      <a class="link-ligar" href="tel:+554730283771">ou ligue (47) 3028-3771</a>
+<header class="barra" id="barra">
+  <a class="marca" href="#topo"><img src="img/site-2.png" alt="" width="477" height="479">Biergarten</a>
+  <nav aria-label="Seções">
+    <a href="#a-casa">A casa</a>
+    <a href="#happy-hour">Happy hour</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#visita">Como chegar</a>
+  </nav>
+  <a class="btn" href="https://wa.me/5547991616211?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20Biergarten." target="_blank" rel="noopener">Reservar mesa</a>
+</header>
+
+<section class="abertura" id="topo">
+  <div class="fundo" id="fundo"><img src="img/maps-1.jpg" alt="Salão do Biergarten com mesas de madeira sob o telhado de vigas aparentes" width="1600" height="1200" fetchpriority="high"></div>
+  <div class="conteudo wrap">
+    <div class="selo"><i></i>Choperia em Joinville desde 2001</div>
+    <h1 class="g" id="titulo">Biergarten</h1>
+    <div class="linha">
+      <div>
+        <p class="sub">Cozinha alemã, chope gelado e área externa no Atiradores, em plena Via Gastronômica.</p>
+        <div class="chips">
+          <span class="chip"><b>4,6</b> no Google</span>
+          <span class="chip">Happy hour <b>16h às 19h</b>, seg. a sex.</span>
+        </div>
+      </div>
+      <div class="acoes">
+        <a class="btn" href="https://wa.me/5547991616211?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20Biergarten." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg>
+          Reservar pelo WhatsApp
+        </a>
+        <a class="ligar" href="tel:+554730283771">ou ligue (47) 3028-3771</a>
+      </div>
     </div>
   </div>
-  <figure class="topo-foto">
-    <img src="img/maps-1.jpg" alt="Salão do Biergarten com mesas de madeira sob o telhado de vigas aparentes" width="1600" height="1200" fetchpriority="high">
-    <figcaption>O salão, aberto para a área externa</figcaption>
-  </figure>
-</header>
-<div class="faixa" role="presentation"></div>
+  <div class="role" aria-hidden="true">role<span></span></div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="trilho">
+    <span>Biergarten <svg viewBox="0 0 20 12"><path d="M10 0 20 6 10 12 0 6Z" fill="#fff"/></svg> Choperia oficial de Joinville <svg viewBox="0 0 20 12"><path d="M10 0 20 6 10 12 0 6Z" fill="#fff"/></svg> Desde 2001 <svg viewBox="0 0 20 12"><path d="M10 0 20 6 10 12 0 6Z" fill="#fff"/></svg> Via Gastronômica <svg viewBox="0 0 20 12"><path d="M10 0 20 6 10 12 0 6Z" fill="#fff"/></svg> Happy hour 16h às 19h <svg viewBox="0 0 20 12"><path d="M10 0 20 6 10 12 0 6Z" fill="#fff"/></svg></span>
+    <span>Biergarten <svg viewBox="0 0 20 12"><path d="M10 0 20 6 10 12 0 6Z" fill="#fff"/></svg> Choperia oficial de Joinville <svg viewBox="0 0 20 12"><path d="M10 0 20 6 10 12 0 6Z" fill="#fff"/></svg> Desde 2001 <svg viewBox="0 0 20 12"><path d="M10 0 20 6 10 12 0 6Z" fill="#fff"/></svg> Via Gastronômica <svg viewBox="0 0 20 12"><path d="M10 0 20 6 10 12 0 6Z" fill="#fff"/></svg> Happy hour 16h às 19h <svg viewBox="0 0 20 12"><path d="M10 0 20 6 10 12 0 6Z" fill="#fff"/></svg></span>
+  </div>
+</div>
 
 <main>
-  <section class="casa" id="a-casa">
-    <div>
-      <h2 class="gotica">Um jardim da cerveja no Atiradores</h2>
-      <p class="destaque">Biergarten quer dizer, ao pé da letra, “jardim da cerveja”: um lugar sem cerimônia, onde amigos e famílias se juntam em volta da mesa.</p>
-      <p>A casa abriu em 2001 trazendo a culinária e a cultura alemã para Joinville. Ficou conhecida como a choperia oficial da cidade e ajudou a firmar a Via Gastronômica como ponto de encontro.</p>
-      <p>O ambiente é rústico, de madeira, com área externa para quem prefere o ar livre.</p>
-    </div>
-    <div class="bolachas-casa">
-      <img class="bolacha grande" src="img/site-9.jpg" alt="Fachada do Biergarten à noite, com luzes penduradas e árvores no jardim" width="479" height="479" loading="lazy">
-      <img class="bolacha pequena" src="img/site-13.jpg" alt="Trenzinho em miniatura sobre os trilhos dentro do Biergarten" width="479" height="479" loading="lazy">
-      <figcaption>O trenzinho que roda pela casa</figcaption>
+  <section class="folha" id="a-casa">
+    <div class="wrap">
+      <div class="casa">
+        <div>
+          <div class="rotulo" data-rv>A casa</div>
+          <h2 class="g" data-rv style="--d:.08s">Um jardim da cerveja no Atiradores</h2>
+          <p class="destaque" data-rv style="--d:.16s">Biergarten quer dizer, ao pé da letra, “jardim da cerveja”: um lugar sem cerimônia, onde amigos e famílias se juntam em volta da mesa.</p>
+          <p data-rv style="--d:.22s">A casa abriu em 2001 trazendo a culinária e a cultura alemã para Joinville. Ficou conhecida como a choperia oficial da cidade e ajudou a firmar a Via Gastronômica como ponto de encontro.</p>
+          <p data-rv style="--d:.28s">O ambiente é rústico, de madeira, com área externa para quem prefere o ar livre.</p>
+        </div>
+        <figure class="mesa-casa" id="mesaCasa">
+          <img class="bolacha grande" data-rv="giro" src="img/site-9.jpg" alt="Fachada do Biergarten à noite, com luzes penduradas e árvores no jardim" width="479" height="479" loading="lazy">
+          <img class="bolacha pequena" data-rv="giro" style="--d:.2s" src="img/site-13.jpg" alt="Trenzinho em miniatura sobre os trilhos dentro do Biergarten" width="479" height="479" loading="lazy">
+          <figcaption data-rv style="--d:.4s">O trenzinho que roda pela casa</figcaption>
+        </figure>
+      </div>
+      <div class="numeros">
+        <div data-rv><strong data-conta="25">25</strong><span>anos de casa, desde 2001</span></div>
+        <div data-rv style="--d:.1s"><strong data-conta="4.6" data-dec="1">4,6</strong><span>nota no Google</span></div>
+        <div data-rv style="--d:.2s"><strong data-conta="16" data-suf="h">16h</strong><span>começa o happy hour</span></div>
+      </div>
     </div>
   </section>
 
   <section class="happy" id="happy-hour" aria-labelledby="titulo-happy">
-    <div class="happy-cab">
+    <div class="wrap happy-topo">
       <div>
-        <h2 class="gotica" id="titulo-happy">Happy hour, de segunda a sexta</h2>
-        <p class="hora gotica">16h às 19h</p>
+        <div class="rotulo" data-rv>Happy hour</div>
+        <h2 class="g" id="titulo-happy" data-rv style="--d:.08s">De segunda a sexta</h2>
+        <p class="hora g" data-rv style="--d:.16s">16h às 19h</p>
       </div>
-      <p>Para sair do trabalho direto para o chope. Não vale em feriados.</p>
+      <div>
+        <p data-rv>Para sair do trabalho direto para o chope. Não vale em feriados.</p>
+        <div class="setas">
+          <button type="button" id="ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <button type="button" id="prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+      </div>
     </div>
-    <div class="mesa-bolachas" aria-label="Chopes e drinks servidos no Biergarten">
-      <img class="bolacha" src="img/site-10.jpg" alt="Taça de chope claro com espuma" width="479" height="479" loading="lazy">
-      <img class="bolacha" src="img/site-7.jpg" alt="Drink vermelho com frutas vermelhas e alecrim" width="479" height="479" loading="lazy">
-      <img class="bolacha" src="img/site-4.jpg" alt="Cálice de chope sobre a bolacha da casa" width="479" height="479" loading="lazy">
-      <img class="bolacha" src="img/site-8.jpg" alt="Drink amarelo com maracujá" width="479" height="479" loading="lazy">
-      <img class="bolacha" src="img/site-6.jpg" alt="Drink com gelo e frutas vistas de cima" width="479" height="479" loading="lazy">
-      <img class="bolacha" src="img/site-5.jpg" alt="Copo com creme e folhas de hortelã" width="479" height="479" loading="lazy">
+    <div class="carrossel" id="carrossel" tabindex="0" aria-label="Chopes e drinks do Biergarten">
+      <figure class="item"><img class="bolacha" src="img/site-10.jpg" alt="Taça de chope claro com espuma" width="479" height="479" loading="lazy"></figure>
+      <figure class="item"><img class="bolacha" src="img/site-7.jpg" alt="Drink vermelho com frutas vermelhas e alecrim" width="479" height="479" loading="lazy"></figure>
+      <figure class="item"><img class="bolacha" src="img/site-4.jpg" alt="Cálice de chope sobre a bolacha da casa" width="479" height="479" loading="lazy"></figure>
+      <figure class="item"><img class="bolacha" src="img/site-8.jpg" alt="Drink amarelo com maracujá" width="479" height="479" loading="lazy"></figure>
+      <figure class="item"><img class="bolacha" src="img/site-6.jpg" alt="Drink com gelo e frutas vistas de cima" width="479" height="479" loading="lazy"></figure>
+      <figure class="item"><img class="bolacha" src="img/site-5.jpg" alt="Copo com creme e folhas de hortelã" width="479" height="479" loading="lazy"></figure>
     </div>
+    <div class="progresso" aria-hidden="true"><div><i id="barraProg"></i></div></div>
     <div class="faixa" role="presentation"></div>
   </section>
 
-  <section class="mesa" id="cardapio">
-    <div>
-      <h2 class="gotica">O que vai à mesa</h2>
-      <p>Petiscos e pratos da cozinha alemã, cervejas artesanais e drinks da casa.</p>
-      <p>Para grupos grandes, vale reservar antes pelo WhatsApp ou pelo telefone.</p>
+  <section class="secao" id="cardapio">
+    <div class="wrap mesa">
+      <div>
+        <div class="rotulo" data-rv>Cardápio</div>
+        <h2 class="g" data-rv style="--d:.08s">O que vai à mesa</h2>
+        <p data-rv style="--d:.16s">Petiscos e pratos da cozinha alemã, cervejas artesanais e drinks da casa.</p>
+        <p data-rv style="--d:.22s">Para grupos grandes, vale reservar antes pelo WhatsApp ou pelo telefone.</p>
+      </div>
+      <ul class="lista">
+        <li data-rv><b>Cozinha</b><span>Petiscos e pratos alemães</span></li>
+        <li data-rv style="--d:.08s"><b>No copo</b><span>Chope e cervejas artesanais</span></li>
+        <li data-rv style="--d:.16s"><b>Cardápio completo</b><span class="confirmar">[A CONFIRMAR: pratos e preços do cardápio]</span></li>
+      </ul>
     </div>
-    <ul class="mesa-lista">
-      <li><b>Cozinha</b><span>Petiscos e pratos alemães</span></li>
-      <li><b>No copo</b><span>Chope e cervejas artesanais</span></li>
-      <li><b>Cardápio completo</b><span class="confirmar">[A CONFIRMAR: pratos e preços do cardápio]</span></li>
-    </ul>
+  </section>
+
+  <section class="salao" aria-label="O salão">
+    <img id="salaoImg" src="img/maps-1.jpg" alt="" width="1600" height="1200" loading="lazy">
+    <div class="wrap"><p data-rv>Mesa de madeira, chope na mão e o fim de tarde lá fora.</p></div>
   </section>
 
   <section class="visita" id="visita">
-    <div class="visita-in">
+    <div class="wrap visita-in">
       <div>
-        <h2 class="gotica">Como chegar</h2>
-        <dl>
+        <div class="rotulo" data-rv>Visite</div>
+        <h2 class="g" data-rv style="--d:.08s">Como chegar</h2>
+        <dl data-rv style="--d:.16s">
           <dt>Endereço</dt>
           <dd>R. Visconde de Taunay, 1183<br>Atiradores, Joinville (SC)<br>CEP 89203-062</dd>
           <dt>Horário</dt>
@@ -225,14 +326,15 @@
           <dd><a href="https://wa.me/5547991616211?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20mesa%20no%20Biergarten." target="_blank" rel="noopener">WhatsApp (47) 99161-6211</a><br><a href="tel:+554730283771">(47) 3028-3771</a><br><a href="mailto:falecom@biergarten.com.br">falecom@biergarten.com.br</a></dd>
         </dl>
       </div>
-      <iframe class="mapa" title="Mapa do Biergarten em Joinville" src="https://www.google.com/maps?q=Biergarten%2C%20R.%20Visc.%20de%20Taunay%2C%201183%20-%20Atiradores%2C%20Joinville%20-%20SC&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe class="mapa" data-rv style="--d:.2s" title="Mapa do Biergarten em Joinville" src="https://www.google.com/maps?q=Biergarten%2C%20R.%20Visc.%20de%20Taunay%2C%201183%20-%20Atiradores%2C%20Joinville%20-%20SC&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="faixa" role="presentation"></div>
-  <div class="rodape">
+  <div class="prost" aria-hidden="true">Prost!</div>
+  <div class="wrap rodape">
     <div><strong>Biergarten</strong><br>Choperia em Joinville desde 2001</div>
     <p>Demonstração criada pela NextDuo. Informações públicas do Google e do site atual.</p>
   </div>
@@ -243,5 +345,75 @@
   <span>Reservar</span>
 </a>
 
+<script>
+(function(){
+  var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // título: letra por letra
+  var t = document.getElementById("titulo"), txt = t.textContent;
+  t.setAttribute("aria-label", txt);
+  t.innerHTML = txt.split("").map(function(c, i){
+    return '<span class="l" aria-hidden="true" style="animation-delay:' + (0.15 + i * 0.06).toFixed(2) + 's">' + c + '</span>';
+  }).join("");
+
+  // revelação ao rolar + números que contam
+  function contar(el){
+    var alvo = parseFloat(el.dataset.conta), dec = +(el.dataset.dec || 0), suf = el.dataset.suf || "", t0 = null;
+    if (calmo) return;
+    function passo(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / 1400, 1), v = alvo * (1 - Math.pow(1 - p, 3));
+      el.textContent = v.toFixed(dec).replace(".", ",") + suf;
+      if (p < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add("on");
+        e.target.querySelectorAll("[data-conta]").forEach(contar);
+        io.unobserve(e.target);
+      });
+    }, {threshold: .15, rootMargin: "0px 0px -6% 0px"});
+    document.querySelectorAll("[data-rv]").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll("[data-rv]").forEach(function(el){ el.classList.add("on"); });
+  }
+
+  // barra de cima ganha fundo ao rolar; parallax e bolachas girando
+  var barra = document.getElementById("barra"), fundo = document.getElementById("fundo"),
+      salao = document.getElementById("salaoImg"), mesa = document.getElementById("mesaCasa"), pend = false;
+  function rolar(){
+    pend = false;
+    var y = window.scrollY, h = innerHeight;
+    barra.classList.toggle("cheia", y > h * 0.6);
+    if (calmo) return;
+    if (y < h * 1.2) fundo.style.transform = "translateY(" + (y * 0.3).toFixed(1) + "px)";
+    var r = salao.parentNode.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < h) salao.style.transform = "translateY(" + (((r.top + r.height / 2) - h / 2) * -0.12).toFixed(1) + "px)";
+    var m = mesa.getBoundingClientRect();
+    if (m.bottom > 0 && m.top < h) mesa.style.setProperty("--giro", (((m.top + m.height / 2) - h / 2) * 0.04).toFixed(2) + "deg");
+  }
+  addEventListener("scroll", function(){ if (!pend){ pend = true; requestAnimationFrame(rolar); } }, {passive: true});
+  rolar();
+
+  // carrossel: setas, barra de progresso e arrastar com o mouse
+  var c = document.getElementById("carrossel"), prog = document.getElementById("barraProg");
+  function largura(){ var it = c.querySelector(".item"); return it ? it.getBoundingClientRect().width + 30 : 300; }
+  document.getElementById("ant").onclick = function(){ c.scrollBy({left: -largura(), behavior: calmo ? "auto" : "smooth"}); };
+  document.getElementById("prox").onclick = function(){ c.scrollBy({left: largura(), behavior: calmo ? "auto" : "smooth"}); };
+  function atualiza(){
+    var max = c.scrollWidth - c.clientWidth, vis = c.clientWidth / c.scrollWidth;
+    prog.style.width = (max > 0 ? (vis + (1 - vis) * (c.scrollLeft / max)) * 100 : 100) + "%";
+  }
+  c.addEventListener("scroll", atualiza, {passive: true}); addEventListener("resize", atualiza); atualiza();
+  var arr = null;
+  c.addEventListener("pointerdown", function(e){ if (e.pointerType !== "mouse") return; arr = {x: e.clientX, s: c.scrollLeft}; c.style.scrollSnapType = "none"; c.style.cursor = "grabbing"; });
+  addEventListener("pointermove", function(e){ if (arr) c.scrollLeft = arr.s - (e.clientX - arr.x); });
+  addEventListener("pointerup", function(){ if (!arr) return; arr = null; c.style.scrollSnapType = ""; c.style.cursor = ""; });
+})();
+</script>
 </body>
 </html>
